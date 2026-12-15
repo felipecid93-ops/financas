@@ -43,7 +43,7 @@ header{padding-top:12px}
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .kpi div{background:var(--pn);border-radius:14px;padding:10px 12px}
 .kpi small{display:block;font-size:13px}
-.kpi .big{font-size:clamp(17px,4.8vw,26px);letter-spacing:-.01em;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .big{font-size:clamp(15px,4.3vw,26px);letter-spacing:-.01em;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{font-size:14px;margin:8px 0 0}
 .sub b{color:var(--ink)}
 
@@ -99,6 +99,18 @@ details .bars{padding:0 0 8px 14px}
 .yrow{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);cursor:pointer;font-size:14px}
 .yrow .tr{height:9px;background:var(--bg);border-radius:5px;overflow:hidden;margin:2px 0}
 .yrow .tr i{display:block;height:100%}
+.donut{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+@media(max-width:420px){.donut{grid-template-columns:minmax(0,1fr)}.donut svg{max-width:190px;margin:0 auto}}
+.donut svg{width:100%;height:auto;display:block}
+.lg{display:grid;gap:6px;font-size:14px}
+.lg div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.lg i{width:12px;height:12px;border-radius:3px}
+.lg b{white-space:nowrap}
+.lg small{display:block;font-size:13px}
+.mchart{width:100%;height:auto;display:block;margin-top:8px}
+.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.prod div{background:var(--bg);border-radius:12px;padding:10px}
+.prod .big{font-size:28px;display:block}
 .flt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .flt input{grid-column:1/-1}
 select,input,textarea{background:var(--bg);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:8px 10px;font-size:16px;width:100%}
@@ -116,7 +128,7 @@ input[type=color]{padding:2px;width:48px;flex:none}
 .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .acts .p{flex:1}
 .hid{display:none!important}
-nav{position:fixed;left:0;right:0;bottom:0;background:#08102a;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav{position:fixed;left:0;right:0;bottom:0;background:#08102a;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:10}
 nav button{background:none;border:0;min-height:60px;font-size:13px;font-weight:700;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
 nav button.on{color:var(--ac)}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -169,7 +181,8 @@ nav em{position:absolute;top:6px;left:55%;background:var(--gs);color:#fff;font-s
   <button data-a="tab" data-t="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mês</button>
   <button data-a="tab" data-t="lst"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>Lista</button>
   <button data-a="tab" data-t="res"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumo</button>
-  <button data-a="tab" data-t="pj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>A receber</button>
+  <button data-a="tab" data-t="gr"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Gráficos</button>
+  <button data-a="tab" data-t="pj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Receber</button>
   <button data-a="tab" data-t="aj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Ajustes</button>
 </nav>
 
@@ -228,7 +241,7 @@ let cfg=migrate(L.cfg);L.cfg=cfg;
 function saveL(){try{localStorage.setItem(LS,JSON.stringify(L))}catch(_){toast('Memória do aparelho cheia.')}}
 
 const now=new Date();
-const S={y:Math.max(2026,now.getFullYear()),m:now.getFullYear()<2026?0:now.getMonth(),tab:'cal',sel:today(),rv:'mes',f:{t:'',g:'',p:'',q:''}};
+const S={y:Math.max(2026,now.getFullYear()),m:now.getFullYear()<2026?0:now.getMonth(),tab:'cal',sel:today(),rv:'mes',gp:'mes',f:{t:'',g:'',p:'',q:''}};
 const all=()=>Object.values(L.e).filter(e=>!e.x);
 
 /* ================= lookups ================= */
@@ -303,6 +316,8 @@ const COLS=[
  ['tipo','t',e=>e.t==='r'?'Ganho':'Gasto',v=>/^(ganho|r)$/i.test(String(v))?'r':'g'],
  ['data','d',null,dv],
  ['valor','v',null,v=>typeof v==='number'?v:parseV(v)||0],
+ ['quantidade','q',null,v=>+v||0],
+ ['valor_unitario','vu',null,v=>typeof v==='number'?v:parseV(v)||0],
  ['descricao','ds'],
  ['grupo',null,e=>e.t==='g'?grpOf(e).n:''],
  ['categoria',null,e=>catName(e)],
@@ -445,6 +460,7 @@ function row(e,showDate){
  if(isG)meta.push(esc(PAY[e.p]?.n||''));
  else{if(e.src)meta.push(esc(e.src));meta.push(esc(ACC[e.a]?.n||''))}
  if(e.pn)meta.push('parcela '+esc(e.pn));
+ if(e.t==='r'&&e.q)meta.push(esc(e.q)+' × '+brl(e.vu||e.v/e.q));
  let st='';
  if(!isG&&e.pj)st=e.rc?` <span class="pill ok">PJ · recebido ${fD(e.rd)}</span>`:` <span class="pill pend">PJ · a receber</span>`;
  const btn=(!isG&&e.pj&&!e.rc)?`<button class="btn s p" data-a="rcv" data-id="${esc(e.id)}">Recebi</button>`:'';
@@ -527,7 +543,8 @@ function resMes(){
  <div class="panel"><div class="ph"><h2>Ganhos recebidos</h2><b class="mr">${brl(rt)}</b></div>
  ${rt?bars(Object.entries(RC).map(([id,v])=>({n:INC[id]?.n||'Ganho',v,c:'#63e0a0'})).sort((a,b)=>b.v-a.v)):'<p class="empty">Nada recebido neste mês.</p>'}
  <p class="dh">Por conta</p>${rt?bars(Object.entries(RA).map(([id,v])=>({n:ACC[id]?.n||'Conta',v,c:'#4fc1c6'})).sort((a,b)=>b.v-a.v)):''}
- <p class="dh">Trabalhado neste mês</p>${bars([{n:'Via PJ',v:pjT,c:'#f7e463'},{n:'À vista',v:avT,c:'#63e0a0'}])}</div>`;
+ <p class="dh">Trabalhado neste mês</p>${bars([{n:'Via PJ',v:pjT,c:'#f7e463'},{n:'À vista',v:avT,c:'#63e0a0'}])}</div>
+ ${prodPanel(es.filter(e=>e.t==='r'&&ym(e.d)===k),'Produção do mês')}`;
 }
 function resAno(){
  const es=all(),y=String(S.y);
@@ -541,6 +558,61 @@ function resAno(){
  <div class="yrow" style="cursor:default"><b>Total</b><small><span class="mr">+${brl(tr)}</span> · <span class="mg">−${brl(tg)}</span></small><b>${brl(tr-tg)}</b></div></div>
  <div class="panel"><div class="ph"><h2>Gastos do ano por grupo</h2><b class="mg">${brl(tg)}</b></div>${groupBlock(yg)}</div>
  <div class="panel"><div class="ph"><h3>Cartões no ano</h3></div>${bars(cards)}</div>`;
+}
+
+/* ================= produção ================= */
+function prodPanel(list,title){
+ const P={};list.forEach(e=>{if(!e.q)return;const o=P[e.c]??={q:0,v:0};o.q+=e.q;o.v+=e.v});
+ const ks=Object.keys(P);if(!ks.length)return '';
+ return `<div class="panel"><div class="ph"><h3>${esc(title)}</h3></div><small>Pelo dia trabalhado. Só conta os ganhos com quantidade.</small><div class="prod">${ks.map(c=>`<div><small>${esc(INC[c]?.n||'Ganho')}</small><span class="big">${P[c].q}</span><small>${brl(P[c].v)} · média ${brl(P[c].v/P[c].q)}</small></div>`).join('')}</div></div>`;
+}
+
+/* ================= gráficos ================= */
+const PAL=['#63e0a0','#4fc1c6','#2fd3ff','#f7e463','#a0e85a','#ffb547','#b98cff','#ff9ee0','#5b8cff','#ff8f5a'];
+function donut(items,center){
+ items=items.filter(i=>i.v>0).sort((a,b)=>b.v-a.v);
+ const tot=items.reduce((a,i)=>a+i.v,0);
+ if(!tot)return '<p class="empty">Sem dados neste período.</p>';
+ const R=70,C=2*Math.PI*R;let off=0;
+ const segs=items.map(i=>{const len=i.v/tot*C;const s=`<circle r="${R}" cx="100" cy="100" fill="none" stroke="${esc(i.c)}" stroke-width="28" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 100 100)"/>`;off+=len;return s}).join('');
+ return `<div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="${esc(center)}">${segs}<text x="100" y="94" text-anchor="middle" fill="#9aa6d6" font-size="13">${esc(center)}</text><text x="100" y="116" text-anchor="middle" fill="#eef1ff" font-size="17" font-weight="800" font-family="Red Hat Display">${esc(kf(tot))}</text></svg>
+ <div class="lg">${items.map(i=>`<div><i style="background:${esc(i.c)}"></i><span>${esc(i.n)}<small>${(i.v/tot*100).toFixed(0)}%</small></span><b>${brl(i.v)}</b></div>`).join('')}</div></div>`;
+}
+function sumBy(list,kf2){const o={};list.forEach(e=>{const k=kf2(e);o[k]=(o[k]||0)+e.v});return o}
+function vGr(){
+ const es=all(),y=String(S.y),k=key(),ano=S.gp==='ano';
+ const inP=d=>ano?(d||'').startsWith(y):ym(d)===k;
+ const g=es.filter(e=>e.t==='g'&&inP(e.d));
+ const r=es.filter(e=>{const m=recvMonth(e);return m&&(ano?m.startsWith(y):m===k)});
+ const w=es.filter(e=>e.t==='r'&&inP(e.d));
+ const RC=sumBy(r,e=>e.c),RF=sumBy(r,e=>e.src||'Sem fonte'),RA=sumBy(r,e=>e.a);
+ const GG=sumBy(g,e=>grpOf(e).id),GP=sumBy(g,e=>e.p);
+ const gmap={};cfg.groups.forEach(x=>gmap[x.id]=x);
+ const col=(i)=>PAL[i%PAL.length];
+ const ri=Object.entries(RC).map(([c,v],i)=>({n:INC[c]?.n||'Ganho',v,c:col(i)}));
+ const rf=Object.entries(RF).sort((a,b)=>b[1]-a[1]).map(([n,v],i)=>({n,v,c:col(i)}));
+ const ra=Object.entries(RA).map(([a,v],i)=>({n:ACC[a]?.n||'Conta',v,c:col(i+2)}));
+ const gg=Object.entries(GG).map(([id,v])=>({n:gmap[id]?.n||'Sem categoria',v,c:gmap[id]?.c||'#7a83a8'}));
+ const gp=Object.entries(GP).map(([id,v],i)=>({n:PAY[id]?.n||'Sem forma',v,c:col(i+5)}));
+ const per=ano?'em '+S.y:'em '+MESL[S.m].toLowerCase()+' de '+S.y;
+ return `<div class="seg"><button data-a="gp" data-v="mes" class="${!ano?'on':''}">${MESL[S.m]}</button><button data-a="gp" data-v="ano" class="${ano?'on':''}">Ano ${S.y}</button></div>
+ <div class="panel"><div class="ph"><h2>De onde vêm os ganhos</h2></div><small>Ganhos recebidos ${per}, por categoria.</small>${donut(ri,'Recebido')}</div>
+ <div class="panel"><div class="ph"><h3>Por fonte (quem paga)</h3></div>${rf.length?bars(rf.slice(0,10)):'<p class="empty">Sem dados neste período.</p>'}
+ <p class="dh">Por conta</p>${ra.length?bars(ra):'<p class="empty">Sem dados.</p>'}</div>
+ ${prodPanel(w,'Produção '+per)}
+ <div class="panel"><div class="ph"><h2>Para onde vão os gastos</h2></div><small>Gastos ${per}, por grupo.</small>${donut(gg,'Gasto')}</div>
+ <div class="panel"><div class="ph"><h3>Por forma de pagamento</h3></div>${gp.length?bars(gp.sort((a,b)=>b.v-a.v)):'<p class="empty">Sem dados neste período.</p>'}</div>
+ ${ano?yearChart(es,y):''}`;
+}
+function yearChart(es,y){
+ const ms=MES.map((m,i)=>{const k=y+'-'+pad(i+1);const g=es.filter(e=>e.t==='g'&&ym(e.d)===k);const G={};g.forEach(e=>{const id=grpOf(e).id;G[id]=(G[id]||0)+e.v});return {m,r:es.filter(e=>recvMonth(e)===k).reduce((a,e)=>a+e.v,0),G,g:g.reduce((a,e)=>a+e.v,0)}});
+ const max=Math.max(1,...ms.map(x=>Math.max(x.r,x.g)));
+ const W=360,H=200,b=14,cw=W/12;let s='';
+ ms.forEach((x,i)=>{const x0=i*cw+3,bw=(cw-8)/2;
+  const hr=x.r/max*(H-b-6);s+=`<rect x="${x0}" y="${H-b-hr}" width="${bw}" height="${hr}" rx="2" fill="#63e0a0"/>`;
+  let yy=H-b;cfg.groups.forEach(gr=>{const v=x.G[gr.id]||0;if(!v)return;const hh=v/max*(H-b-6);yy-=hh;s+=`<rect x="${x0+bw+2}" y="${yy}" width="${bw}" height="${hh}" fill="${esc(gr.c)}"/>`});
+  s+=`<text x="${x0+bw}" y="${H-2}" text-anchor="middle" fill="#9aa6d6" font-size="9">${x.m}</text>`});
+ return `<div class="panel"><div class="ph"><h2>Mês a mês</h2></div><small>Barra verde: ganhos recebidos. Barra colorida: gastos, nas cores dos grupos.</small><svg class="mchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ganhos e gastos por mês">${s}</svg></div>`;
 }
 
 /* ================= PJ a receber ================= */
@@ -599,6 +671,9 @@ function openForm(e){
  <div id="fR" class="${e.t==='r'?'':'hid'}">
   <div class="two"><label class="fld"><span>Categoria</span><select id="fc2">${opts(cfg.inc,e.c)}</select></label>
   <label class="fld"><span>Recebo na conta</span><select id="fa">${opts(cfg.accts,e.a)}</select></label></div>
+  <div class="two"><label class="fld"><span>Quantidade</span><input id="fqt" type="number" inputmode="numeric" min="0" step="1" value="${e.q||''}" placeholder="Ex.: 3"></label>
+  <label class="fld"><span id="lvu">Valor por ${unitName(e.c)}</span><input id="fvu" inputmode="decimal" placeholder="0,00" value="${e.vu?String(e.vu).replace('.',','):''}"></label></div>
+  <small>Com quantidade e valor por unidade, o app calcula o valor total.</small>
   <label class="fld"><span>Fonte (quem paga)</span><input id="fsrc" list="srcl" value="${esc(e.src||'')}" placeholder="Ex.: hospital, clínica, particular"><datalist id="srcl">${srcs.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></label>
   <label class="chk"><input type="checkbox" id="fpj" ${e.pj?'checked':''}><span>Via PJ: trabalho hoje, recebo depois</span></label>
   <div id="fPJ" class="${e.pj?'':'hid'}">
@@ -613,13 +688,18 @@ function openForm(e){
  $('#fc').onchange=()=>{if($('#fc').value==='ped'&&PAY.tag)$('#fp2').value='tag';upd()};
  $('#fpj').onchange=()=>{$('#fPJ').classList.toggle('hid',!$('#fpj').checked);if($('#fpj').checked&&ACC.int)$('#fa').value='int'};
  $('#frc').onchange=()=>$('#frdw').classList.toggle('hid',!$('#frc').checked);
+ const calc=()=>{const q=parseFloat($('#fqt').value),u=parseV($('#fvu').value);if(q>0&&u>0)$('#fv').value=String(r2(q*u)).replace('.',',')};
+ $('#fqt').oninput=calc;$('#fvu').oninput=calc;
+ $('#fc2').onchange=()=>{$('#lvu').textContent='Valor por '+unitName($('#fc2').value)};
 }
+function unitName(c){return {con:'consulta',cir:'cirurgia',exa:'exame ou laudo',pre:'aula'}[c]||'unidade'}
 function closeForm(){$('#ov').classList.remove('on');FE=null}
-function parseV(s){s=String(s).trim().replace(/[R$\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return r2(parseFloat(s))}
+function parseV(s){s=String(s).trim().replace(/[R$\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return r2(parseFloat(s))}
 function addMonths(ds,n){const y=+ds.slice(0,4),m=+ds.slice(5,7)-1+n,d=+ds.slice(8);const last=new Date(y,m+1,0).getDate();return ymd(new Date(y,m,Math.min(d,last)))}
 function saveForm(){
  const e={...FE},isNew=!L.e[e.id]||L.e[e.id].x;
- e.v=parseV($('#fv').value);e.d=$('#fd').value;e.ds=$('#fs').value.trim();delete e.x;
+ e.v=parseV($('#fv').value);e.d=$('#fd').value;
+ if(e.t==='r'){const q0=parseInt($('#fqt').value),u0=parseV($('#fvu').value);if(q0>0&&u0>0)e.v=r2(q0*u0)}e.ds=$('#fs').value.trim();delete e.x;
  if(!(e.v>0)){toast('Informe um valor.');return}
  if(!e.d){toast('Informe a data.');return}
  if(e.t==='g'){
@@ -631,7 +711,9 @@ function saveForm(){
    render();schedSync();closeForm();toast(n+' parcelas lançadas.');return;
   }
  }else{
-  e.c=$('#fc2').value;e.a=$('#fa').value;e.src=$('#fsrc').value.trim();e.pj=$('#fpj').checked;delete e.p;
+  e.c=$('#fc2').value;e.a=$('#fa').value;
+  const q=parseInt($('#fqt').value),u=parseV($('#fvu').value);
+  if(q>0){e.q=q;if(u>0){e.vu=u;e.v=r2(q*u)}else{e.vu=r2(e.v/q)}}else{delete e.q;delete e.vu}e.src=$('#fsrc').value.trim();e.pj=$('#fpj').checked;delete e.p;
   if(e.pj){e.rc=$('#frc').checked;e.rd=e.rc?($('#frd').value||today()):''}else{e.rc=true;e.rd=e.d}
  }
  put(e);closeForm();toast('Salvo.');
@@ -641,8 +723,8 @@ function saveForm(){
 function render(){
  maps();header();
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
- $('.fab').classList.toggle('hid',S.tab==='aj');
- $('#main').innerHTML=S.tab==='cal'?vCal():S.tab==='lst'?vList():S.tab==='res'?vRes():S.tab==='pj'?vPj():vAj();
+ $('.fab').classList.toggle('hid',S.tab==='aj'||S.tab==='gr');
+ $('#main').innerHTML=S.tab==='cal'?vCal():S.tab==='lst'?vList():S.tab==='res'?vRes():S.tab==='gr'?vGr():S.tab==='pj'?vPj():vAj();
  if(S.tab==='lst'){
   ['ft','fg','fp'].forEach(id=>$('#'+id).onchange=ev=>{S.f[id.slice(1)]=ev.target.value;render()});
   $('#fq').oninput=ev=>{S.f.q=ev.target.value;const p=ev.target.selectionStart;render();const n=$('#fq');n.focus();n.setSelectionRange(p,p)};
@@ -661,6 +743,7 @@ document.addEventListener('click',ev=>{
  else if(a==='tab'){S.tab=el.dataset.t;render();scrollTo(0,0)}
  else if(a==='day'){S.sel=el.dataset.d;render();setTimeout(()=>document.querySelector('main .panel')?.scrollIntoView({behavior:'smooth',block:'nearest'}),30)}
  else if(a==='rv'){S.rv=el.dataset.v;render()}
+ else if(a==='gp'){S.gp=el.dataset.v;render()}
  else if(a==='gomes'){S.m=+el.dataset.m;S.rv='mes';render()}
  else if(a==='new'){const d=el.dataset.d||(S.sel&&ym(S.sel)===key()?S.sel:(key()===ym(today())?today():key()+'-01'));openForm({id:uid(),t:'g',d,c:'mer',p:'csi',a:'int',ds:''})}
  else if(a==='edit'){const e=L.e[id];if(e&&!e.x)openForm({...e})}
